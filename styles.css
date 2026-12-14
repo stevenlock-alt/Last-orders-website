@@ -142,3 +142,17 @@ footer .wrap>div{display:grid;gap:4px}
 .direct{color:var(--mute);font-size:15px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.facts{grid-template-columns:1fr;gap:14px}}
+@media(max-width:700px){
+section{padding:40px 0}section.tight{padding-top:28px}
+.hero{min-height:auto}.hero .wrap{padding-top:64px;padding-bottom:28px}.hero .ctas{margin-top:16px}
+.facts{margin-top:22px;padding-top:16px}
+.intro{gap:10px;margin-bottom:22px}.intro p{margin:0}
+.kicker{margin-bottom:6px}
+.trio{gap:12px}
+.tabs{margin-bottom:18px}.panel{gap:18px}.row{padding:14px 0}
+.extras{margin-top:22px}
+.menu{gap:14px}.menu .pic{padding:8px 4px;gap:12px}.menu .pic img{aspect-ratio:1}
+.book{gap:22px}.book aside img{margin-top:14px;aspect-ratio:16/10}
+.pagehead{padding:56px 0 24px}.band{padding:36px 0}footer{padding:32px 0}
+.split{gap:22px}.values{gap:18px}
+}
