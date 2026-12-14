@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Orders Bar Company</title>
+<meta name="claude:search" content="Draft website for a mobile cocktail bar and masterclass company in Berkshire. Visitors browse private bar service, masterclass and Christmas packages with prices, then send an enquiry with their event date, guest numbers and package. Black and gold styling with event photos.">
+<meta name="description" content="Private cocktail bar service with professional bartenders and at-home cocktail masterclasses across Berkshire. Bartenders, bar, ice, garnish and proper glassware included.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://lastordersbarcompany.com/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html" aria-label="Last Orders home"><img src="images/logo.png" alt="Last Orders, the mixology experts" width="320" height="140"></a>
+    <nav>
+      <a href="#packages" class="hide-sm">Packages</a>
+      <a href="menu.html" class="hide-sm">Cocktails</a>
+      <a href="#enquire" class="btn">Check your date</a>
+      <details class="more"><summary aria-label="More pages"><span></span><span></span><span></span></summary>
+        <div><a href="about.html">About us</a><a href="#packages">Packages</a><a href="menu.html">Cocktails</a><a href="#enquire">Enquire</a><a href="https://www.instagram.com/last_orders_bar_company/">Instagram</a></div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img src="images/caravan-bar.jpg" alt="Guests ordering cocktails at the Last Orders caravan bar at a garden party">
+  <div class="wrap">
+    <div class="kicker">Private cocktail bartenders across Berkshire</div>
+    <h1>We bring the bar<br>to your event</h1>
+    <p>Professional bartenders, our handmade black timber bar, ice, garnish and proper glassware. You choose the cocktails, we shake them all night.</p>
+    <div class="ctas">
+      <a href="#enquire" class="btn">Check your date</a>
+      <a href="#packages" class="btn ghost">See packages</a>
+    </div>
+    <div class="facts">
+      <div><b>25+ years</b>combined bar experience</div>
+      <div><b>Timeless cocktails</b>a range of classics, with a mocktail menu on request</div>
+      <div><b>Unforgettable memories</b>for you and every one of your guests</div>
+      <div><b>Based in Berkshire</b>bringing the bar to events across the county</div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <div class="kicker">What we do</div>
+        <h2>Three ways to raise the bar</h2>
+      </div>
+      <p>Weddings, birthdays, garden parties, hen dos and office Christmas parties. Big or small, we build the bar around your event.</p>
+    </div>
+    <div class="trio">
+      <a href="#packages" data-tab="hire"><img src="images/team-at-bar.jpg" alt="Last Orders bartenders working the black bar at an indoor event" loading="lazy"><span><strong>Private bar service</strong><em>From £19.98 per guest</em></span></a>
+      <a href="#packages" data-tab="class"><img src="images/masterclass-shake.jpg" alt="Guests shaking cocktails at a home masterclass" loading="lazy"><span><strong>Cocktail masterclasses</strong><em>From £38 per person</em></span></a>
+      <a href="#packages" data-tab="xmas"><img src="images/shaker.jpg" alt="Bartender shaking a cocktail at an outdoor event" loading="lazy"><span><strong>Christmas &amp; New Year</strong><em>From £20 per person</em></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="packages">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <div class="kicker">Packages</div>
+        <h2>Pick your pour</h2>
+      </div>
+      <p>Every drinks package includes your bartenders, the bar, ice, garnish, proper glassware, setup and pack-down.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-hire" aria-controls="p-hire" aria-selected="true">Private bar service</button>
+      <button role="tab" id="t-class" aria-controls="p-class" aria-selected="false">Masterclasses</button>
+      <button role="tab" id="t-xmas" aria-controls="p-xmas" aria-selected="false">Christmas &amp; New Year</button>
+    </div>
+
+    <div class="panel" id="p-hire" role="tabpanel" aria-labelledby="t-hire">
+      <figure><img src="images/bartenders-crowd.jpg" alt="Last Orders bartenders serving guests at an outdoor party" loading="lazy"><figcaption>Priced per guest, by the number of cocktails. Classic or Premium menu.</figcaption></figure>
+      <div>
+        <div class="rows">
+          <div class="row"><h3>Welcome Drinks</h3><p>2 cocktails per guest, up to 1.5 hours</p><div class="price"><div class="two"><span>£19.98<small>Classic</small></span><span>£27.98<small>Premium</small></span></div></div></div>
+          <div class="row"><h3>The Party</h3><p>4 cocktails per guest, 3 hours</p><div class="price"><div class="two"><span>£35.96<small>Classic</small></span><span>£51.96<small>Premium</small></span></div></div></div>
+          <div class="row"><h3>The Big Night</h3><p>5 cocktails per guest, 4 hours</p><div class="price"><div class="two"><span>£43.95<small>Classic</small></span><span>£63.95<small>Premium</small></span></div></div></div>
+          <div class="row"><h3>Signature</h3><p>Welcome prosecco and 5 cocktails, plus a cocktail named for you. 4 hours</p><div class="price"><div class="two"><span>£49<small>Classic</small></span><span>£69<small>Premium</small></span></div></div></div>
+          <div class="row"><h3>Staff Only</h3><p>You supply the drinks; we bring the bartenders, bar, kit and ice. 3 hours, extra hours £45</p><div class="price">£375<small>per event</small></div></div>
+        </div>
+        <p class="note">Prices per guest unless shown. Minimum booking £495 (£595 for The Big Night). 2 bartenders included up to 40 guests; each extra bartender is £25 an hour. Got your own bar? We'll set up there and you save £100.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p-class" role="tabpanel" aria-labelledby="t-class" hidden>
+      <figure><img src="images/masterclass-table.jpg" alt="Guests making cocktails around a dining table" loading="lazy"><figcaption>At your home or venue. We bring the bartender, kit and every ingredient; you just need a table.</figcaption></figure>
+      <div>
+        <div class="rows">
+          <div class="row"><h3>The Masterclass</h3><p>Make 3 cocktails each, about 2 hours, up to 16 guests</p><div class="price">£38<small>per person</small></div></div>
+          <div class="row"><h3>Masterclass Plus</h3><p>A welcome cocktail made for you, then make 3 of your own. Up to 16 guests</p><div class="price">£44<small>per person</small></div></div>
+          <div class="row"><h3>Hen Party Masterclass</h3><p>Welcome prosecco, 3 cocktails including a Pornstar Martini, a cocktail named after the bride-to-be and a best bartender prize. Up to 16 guests</p><div class="price">£46<small>per person</small></div></div>
+          <div class="row"><h3>Team Masterclass</h3><p>Welcome cocktail and make 3, mocktail versions, 2 bartenders, invoiced to your company. Up to 30 guests</p><div class="price">£44<small>per person</small></div></div>
+          <div class="row"><h3>Learn Then Pour</h3><p>A 1-hour class making 3 cocktails, then 2 hours of bar service with 2 more each. Up to 40 guests</p><div class="price">£48<small>per person</small></div></div>
+        </div>
+        <p class="note">Recipe cards to take home included. 1 bartender for up to 10 guests, 2 for 11 to 16. Non-drinkers can make mocktail versions of every cocktail. Gift vouchers available.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p-xmas" role="tabpanel" aria-labelledby="t-xmas" hidden>
+      <figure><img src="images/masterclass-setup.jpg" alt="A cocktail masterclass table set with shakers and recipe cards" loading="lazy"><figcaption>Festive menu: Christmas Royale, Cranberry Cosmo, Winter Spiced Mojito, Christmas Mule, Winter Bramble and an alcohol-free Cranberry &amp; Ginger Fizz.</figcaption></figure>
+      <div>
+        <div class="rows">
+          <div class="row"><h3>Festive Welcome</h3><p>2 festive cocktails each, up to 1.5 hours. Minimum £495</p><div class="price">£20<small>per person</small></div></div>
+          <div class="row"><h3>Christmas at Home</h3><p>Up to 12 guests (extra guests £32), 4 festive cocktails, 3 hours, 2 bartenders</p><div class="price">£550<small>up to 12 guests</small></div></div>
+          <div class="row"><h3>The Christmas Party</h3><p>Up to 60 guests, 4 festive cocktails each, 3 hours</p><div class="price">£36<small>per person</small></div></div>
+          <div class="row"><h3>Festive Masterclass</h3><p>A Royale on arrival, then make 3 festive cocktails. Up to 16 guests</p><div class="price">£44<small>per person</small></div></div>
+          <div class="row"><h3>New Year's Eve</h3><p>5 cocktails, a midnight prosecco toast, 4 hours</p><div class="price">£54<small>per person</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="extras">
+      <div><b>+£4 a head</b><span>Welcome prosecco on arrival</span></div>
+      <div><b>+£3 a head</b><span>Per round of shots</span></div>
+      <div><b>+£3 a head</b><span>Mocktail menu for non-drinkers</span></div>
+      <div><b>+£45</b><span>Extra hour, per bartender</span></div>
+      <div><b>45p a mile</b><span>Travel outside Berkshire</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">The cocktail menu</div>
+      <h2>Timeless classics, shaken to order</h2>
+      <p>Choose 3 to 6 favourites for the night from our Classic and Premium menus, from an Old Fashioned and Mojito to an Espresso Martini and Pornstar Martini. Any cocktail can be made alcohol-free, and a mocktail menu is available on request.</p>
+      <a href="menu.html" class="btn">See the full menu</a>
+    </div>
+    <div class="menu"><div class="pic">
+        <figure><img src="images/old-fashioned.webp" alt="Old Fashioned with an orange peel twist" loading="lazy"><figcaption>Old Fashioned</figcaption></figure>
+        <figure><img src="images/espresso-martini.webp" alt="Espresso Martini topped with coffee beans" loading="lazy"><figcaption>Espresso Martini</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<section class="alt" id="enquire">
+  <div class="wrap book">
+    <aside>
+      <div class="kicker">Enquire</div>
+      <h2>Check your date</h2>
+      <p>Tell us about your event and we'll come back with availability and a quote. A non-refundable deposit secures your date, with the balance due before the event.</p>
+      <p class="direct">Rather talk it through? Call <a href="tel:+447732322487">07732 322487</a>, email <a href="mailto:steven.lock@lastordersbarcompany.com">steven.lock@lastordersbarcompany.com</a> or message us on <a href="https://www.instagram.com/last_orders_bar_company/">Instagram</a>.</p>
+      <img src="images/shaker.jpg" alt="Bartender shaking a cocktail at an outdoor event" loading="lazy">
+    </aside>
+    <form id="f" novalidate>
+      <label>Your name<input name="name" id="name" autocomplete="name" required></label>
+      <label>Email<input name="email" id="email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="phone" id="phone" type="tel" autocomplete="tel"></label>
+      <label>Event date<input name="date" id="date" type="date" required></label>
+      <label>Number of guests<input name="guests" id="guests" type="number" min="1" inputmode="numeric" required></label>
+      <label>Venue town or postcode<input name="venue" id="venue"></label>
+      <label class="full">Package you're interested in
+        <select name="package" id="package" required>
+          <option value="">Choose a package</option>
+          <optgroup label="Private bar service">
+            <option>Welcome Drinks</option><option>The Party</option><option>The Big Night</option><option>Signature</option><option>Staff Only</option>
+          </optgroup>
+          <optgroup label="Masterclasses">
+            <option>The Masterclass</option><option>Masterclass Plus</option><option>Hen Party Masterclass</option><option>Team Masterclass</option><option>Learn Then Pour</option>
+          </optgroup>
+          <optgroup label="Christmas &amp; New Year">
+            <option>Festive Welcome</option><option>Christmas at Home</option><option>The Christmas Party</option><option>Festive Masterclass</option><option>New Year's Eve</option>
+          </optgroup>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="full">Menu
+        <select name="menu" id="menu-choice"><option>Classic</option><option>Premium</option><option>Not sure yet</option></select>
+      </label>
+      <label class="full">Anything else? <span class="hint">Type of event, timings, favourite cocktails</span><textarea name="message" id="message"></textarea></label>
+      <div class="full"><button class="btn" type="submit">Send enquiry</button></div>
+      <div class="done" id="done" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="images/logo.png" alt="Last Orders" width="320" height="140">
+    <div><span>Last Orders Bar Company · Private cocktail bars &amp; masterclasses · Berkshire</span><div class="contact"><a href="mailto:steven.lock@lastordersbarcompany.com">steven.lock@lastordersbarcompany.com</a><a href="tel:+447732322487">07732 322487</a><a href="https://www.instagram.com/last_orders_bar_company/">Instagram @last_orders_bar_company</a></div></div>
+    <nav><a href="#packages">Packages</a><a href="menu.html">Cocktails</a><a href="about.html">About us</a><a href="#enquire">Enquire</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  const show=id=>tabs.forEach(t=>{const on=t.id==='t-'+id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>show(t.id.slice(2)));
+    t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}});
+  });
+  document.querySelectorAll('.more a').forEach(l=>l.addEventListener('click',()=>l.closest('details').open=false));
+  document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
+
+  const f=document.getElementById('f'),done=document.getElementById('done');
+  const today=new Date();document.getElementById('date').min=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return}
+    const data=Object.fromEntries(new FormData(f));
+    let ok=false;
+    try{const r=await fetch('https://formsubmit.co/ajax/steven.lock@lastordersbarcompany.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New enquiry: '+data.package+' on '+data.date,_template:'table',_captcha:'false'})});ok=r.ok}catch(err){}
+    done.textContent=ok
+      ?'Thanks, '+data.name+'. Your enquiry is with us and we will be in touch about '+data.date+' soon.'
+      :'Sorry, your enquiry did not go through. Please call 07732 322487 or email steven.lock@lastordersbarcompany.com and we will get straight back to you.';
+    done.classList.add('show');
+    if(ok)f.reset();
+  });
+}
+</script>
+</body>
+</html>
