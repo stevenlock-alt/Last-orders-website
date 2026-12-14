@@ -140,3 +140,5 @@ section.tight{padding-top:44px}
 .contact a:hover{text-decoration:underline}
 footer .wrap>div{display:grid;gap:4px}
 .direct{color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
