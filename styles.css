@@ -165,3 +165,4 @@ section{padding:40px 0}section.tight{padding-top:28px}
 .menu .pic img{object-position:center;border:0;filter:drop-shadow(0 14px 18px #000a)}
 .split .menu{display:block}
 .menu .pic{background:none}
+.hero .kicker{text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 2px 8px #000c}
