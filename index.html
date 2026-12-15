@@ -159,7 +159,16 @@
       <label>Your name<input name="name" id="name" autocomplete="name" required></label>
       <label>Email<input name="email" id="email" type="email" autocomplete="email" required></label>
       <label>Phone<input name="phone" id="phone" type="tel" autocomplete="tel"></label>
-      <label>Event date<input name="date" id="date" type="date" required></label>
+      <fieldset class="full cal" id="cal">
+        <legend>Event date</legend>
+        <div class="cal-head"><button type="button" id="cal-prev" aria-label="Previous month">&#8249;</button><b id="cal-month" aria-live="polite"></b><button type="button" id="cal-next" aria-label="Next month">&#8250;</button></div>
+        <div class="cal-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-key"><span class="k-free">Available</span><span class="k-part">Partly booked</span><span class="k-booked">Booked</span></div>
+        <input type="hidden" name="date" id="date">
+        <div class="cal-err" id="cal-err" role="alert"></div>
+      </fieldset>
+      <label>Start time<select name="time" id="time" required disabled><option value="">Choose a date first</option></select></label>
       <label>Number of guests<input name="guests" id="guests" type="number" min="1" inputmode="numeric" required></label>
       <label>Venue town or postcode<input name="venue" id="venue"></label>
       <label class="full">Package you're interested in
@@ -196,6 +205,7 @@
   </div>
 </footer>
 
+<script src="calendar.js"></script>
 <script>
 {
   const tabs=[...document.querySelectorAll('[role=tab]')];
@@ -208,18 +218,18 @@
   document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
 
   const f=document.getElementById('f'),done=document.getElementById('done');
-  const today=new Date();document.getElementById('date').min=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   f.addEventListener('submit',async e=>{
     e.preventDefault();
+    if(!cal.check()){document.getElementById('cal').scrollIntoView({block:'center'});return}
     if(!f.checkValidity()){f.reportValidity();return}
     const data=Object.fromEntries(new FormData(f));
     let ok=false;
-    try{const r=await fetch('https://formsubmit.co/ajax/steven.lock@lastordersbarcompany.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New enquiry: '+data.package+' on '+data.date,_template:'table',_captcha:'false'})});ok=r.ok}catch(err){}
+    try{const r=await fetch('https://formsubmit.co/ajax/steven.lock@lastordersbarcompany.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New enquiry: '+data.package+' on '+data.date+' from '+data.time,_template:'table',_captcha:'false'})});ok=r.ok}catch(err){}
     done.textContent=ok
       ?'Thanks, '+data.name+'. Your enquiry is with us and we will be in touch about '+data.date+' soon.'
       :'Sorry, your enquiry did not go through. Please call 07732 322487 or email steven.lock@lastordersbarcompany.com and we will get straight back to you.';
     done.classList.add('show');
-    if(ok)f.reset();
+    if(ok){f.reset();cal.reset()}
   });
 }
 </script>
