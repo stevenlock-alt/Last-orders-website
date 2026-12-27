@@ -164,6 +164,12 @@
       <label>Event date<input name="date" id="date" type="date" required></label>
       <label>Number of guests<input name="guests" id="guests" type="number" min="1" inputmode="numeric" required></label>
       <label>Venue town or postcode<input name="venue" id="venue"></label>
+      <label class="full">Type of event
+        <select name="event" id="event" required>
+          <option value="">Choose your event</option>
+          <option>Birthday</option><option>Wedding</option><option>Engagement party</option><option>Anniversary</option><option>Hen party</option><option>Baby shower or christening</option><option>Corporate event</option><option>Christmas or New Year party</option><option>House party or get-together</option><option>Something else</option>
+        </select>
+      </label>
       <label class="full">Package you're interested in
         <select name="package" id="package" required>
           <option value="">Choose a package</option>
@@ -182,7 +188,7 @@
       <label class="full">Menu
         <select name="menu" id="menu-choice"><option>Classic</option><option>Premium</option><option>Not sure yet</option></select>
       </label>
-      <label class="full">Anything else? <span class="hint">Type of event, timings, favourite cocktails</span><textarea name="message" id="message"></textarea></label>
+      <label class="full">Anything else? <span class="hint">Timings, theme, favourite cocktails</span><textarea name="message" id="message"></textarea></label>
       <div class="full"><button class="btn" type="submit">Send enquiry</button></div>
     </form>
   </div>
