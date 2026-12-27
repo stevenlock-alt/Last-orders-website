@@ -110,8 +110,6 @@ input,select,textarea{width:100%;min-height:48px;padding:12px 14px;font:16px Mon
 textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--gold2);outline:none;box-shadow:0 0 0 2px #c9a86a55}
 .hint{font-weight:400;color:var(--mute);font-size:13px}
-.done{grid-column:1/-1;border:1px solid var(--gold);background:#c9a86a18;padding:18px;display:none}
-.done.show{display:block}
 
 /* about */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -166,3 +164,20 @@ section{padding:40px 0}section.tight{padding-top:28px}
 .split .menu{display:block}
 .menu .pic{background:none}
 .hero .kicker{text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 2px 8px #000c}
+
+/* enquiry sending and thank-you screen */
+.sent{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:20px;border:0;background:#0c0a08f2;color:var(--ink);overflow:auto}
+.sent[open]{display:grid;place-items:center}
+.sent-box{width:100%;max-width:560px;padding:44px 32px;border:1px solid var(--gold);background:var(--bg2);text-align:center;outline:none}
+.sent-box>div{display:none}
+.sent[data-state=sending] .sent-sending,.sent[data-state=thanks] .sent-thanks,.sent[data-state=failed] .sent-failed{display:block}
+.sent h2{font-size:clamp(28px,5vw,38px);overflow-wrap:anywhere}
+.sent p{margin-inline:auto;overflow-wrap:anywhere}
+@media(max-width:600px){.sent-box{padding:36px 20px}}
+.sent .lead{font-size:18px;font-weight:600;color:var(--gold2)}
+.sent img{height:72px;width:auto;margin:0 auto 24px}
+.sent .btn{margin-top:12px}
+.sent-links{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:center}
+.spinner{width:56px;height:56px;margin:0 auto 24px;border:3px solid var(--line);border-top-color:var(--gold2);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation-duration:4s}}
