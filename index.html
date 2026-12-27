@@ -246,11 +246,12 @@
     sent.showModal();
     view('sending');
     let ok=false;
-    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),60000);
     try{
       const r=await fetch('https://formsubmit.co/ajax/steven.lock@lastordersbarcompany.com',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New enquiry: '+data.package+' on '+data.date,_template:'table',_captcha:'false'})});
-      // FormSubmit can answer 200 with success "false", so check the body too
-      ok=r.ok&&String((await r.json()).success)==='true';
+      // FormSubmit reports errors as 200 with success "false". Any other 200, even one we can't read, means it was accepted
+      const reply=await r.text().catch(()=>'');
+      ok=r.ok&&!/"success"\s*:\s*"?false/i.test(reply);
     }catch(err){}
     clearTimeout(timer);
     busy=false;
