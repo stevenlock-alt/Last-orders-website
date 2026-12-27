@@ -170,7 +170,7 @@ section{padding:40px 0}section.tight{padding-top:28px}
 .sent[open]{display:grid;place-items:center}
 .sent-box{width:100%;max-width:560px;padding:44px 32px;border:1px solid var(--gold);background:var(--bg2);text-align:center;outline:none}
 .sent-box>div{display:none}
-.sent[data-state=sending] .sent-sending,.sent[data-state=thanks] .sent-thanks,.sent[data-state=failed] .sent-failed{display:block}
+.sent[data-state=sending] .sent-sending,.sent[data-state=slow] .sent-slow,.sent[data-state=thanks] .sent-thanks,.sent[data-state=failed] .sent-failed{display:block}
 .sent h2{font-size:clamp(28px,5vw,38px);overflow-wrap:anywhere}
 .sent p{margin-inline:auto;overflow-wrap:anywhere}
 @media(max-width:600px){.sent-box{padding:36px 18px}.sent-failed p{font-size:14.5px}}

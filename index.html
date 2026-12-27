@@ -204,6 +204,12 @@
       <h2 id="sent-sending">Sending your enquiry</h2>
       <p>One moment please.</p>
     </div>
+    <div class="sent-slow">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 id="sent-slow">Thank you, your enquiry is still sending</h2>
+      <p>This is taking longer than usual. Please keep this page open, or send us the same details by email instead.</p>
+      <a class="btn sent-copy" href="mailto:steven.lock@lastordersbarcompany.com">Send by email instead</a>
+    </div>
     <div class="sent-thanks">
       <img src="images/logo.png" alt="Last Orders Bar Company">
       <h2 id="sent-thanks">Thank you for your enquiry, <span id="sent-name"></span></h2>
@@ -214,7 +220,7 @@
     <div class="sent-failed">
       <h2 id="sent-failed">Sorry, we could not confirm your enquiry was sent</h2>
       <p>Your details are still in the form, so you can try again. Or call <a href="tel:+447732322487">07732 322487</a> or email <a href="mailto:steven.lock@lastordersbarcompany.com">steven.lock@lastordersbarcompany.com</a>.</p>
-      <button type="button" class="btn">Back to the form</button>
+      <div class="sent-links"><a class="btn sent-copy" href="mailto:steven.lock@lastordersbarcompany.com">Send by email</a><button type="button" class="btn ghost">Back to the form</button></div>
     </div>
   </div>
 </dialog>
@@ -233,7 +239,7 @@
   const today=new Date();document.getElementById('date').min=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const sent=document.getElementById('sent'),box=sent.querySelector('.sent-box');
   const view=state=>{sent.dataset.state=state;sent.setAttribute('aria-labelledby','sent-'+state);box.focus()};
-  sent.addEventListener('cancel',e=>{if(sent.dataset.state==='sending')e.preventDefault()});
+  sent.addEventListener('cancel',e=>{if(/sending|slow/.test(sent.dataset.state))e.preventDefault()});
   sent.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>sent.close()));
   document.getElementById('sent-home').addEventListener('click',()=>window.scrollTo(0,0));
   let busy=false;
@@ -245,15 +251,22 @@
     const data=Object.fromEntries(new FormData(f));
     sent.showModal();
     view('sending');
-    let ok=false;
-    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),60000);
-    try{
-      const r=await fetch('https://formsubmit.co/ajax/steven.lock@lastordersbarcompany.com',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New enquiry: '+data.package+' on '+data.date,_template:'table',_captcha:'false'})});
-      // FormSubmit reports errors as 200 with success "false". Any other 200, even one we can't read, means it was accepted
-      const reply=await r.text().catch(()=>'');
-      ok=r.ok&&!/"success"\s*:\s*"?false/i.test(reply);
-    }catch(err){}
-    clearTimeout(timer);
+    const copy='mailto:steven.lock@lastordersbarcompany.com?subject='+encodeURIComponent('Enquiry: '+data.package+' on '+data.date)+'&body='+encodeURIComponent(Object.entries(data).filter(([,v])=>v).map(([k,v])=>k[0].toUpperCase()+k.slice(1)+': '+v).join('\n'));
+    sent.querySelectorAll('.sent-copy').forEach(a=>a.href=copy);
+    // FormSubmit can take over a minute, so offer email after 12 seconds while we keep waiting
+    const slow=setTimeout(()=>view('slow'),12000);
+    const send=async()=>{
+      try{
+        const r=await fetch('https://formsubmit.co/ajax/steven.lock@lastordersbarcompany.com',{method:'POST',signal:AbortSignal.timeout(120000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New enquiry: '+data.package+' on '+data.date,_template:'table',_captcha:'false'})});
+        // Errors can also come back as 200 with success "false"
+        const reply=await r.text().catch(()=>'');
+        return r.status>=500?'retry':r.ok&&!/"success"\s*:\s*"?false/i.test(reply)?'ok':'failed';
+      }catch(err){return 'failed'}
+    };
+    let result=await send();
+    if(result==='retry')result=await send();
+    clearTimeout(slow);
+    const ok=result==='ok';
     busy=false;
     if(ok){document.getElementById('sent-name').textContent=data.name.trim();f.reset()}
     view(ok?'thanks':'failed');
