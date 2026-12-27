@@ -173,7 +173,7 @@ section{padding:40px 0}section.tight{padding-top:28px}
 .sent[data-state=sending] .sent-sending,.sent[data-state=thanks] .sent-thanks,.sent[data-state=failed] .sent-failed{display:block}
 .sent h2{font-size:clamp(28px,5vw,38px);overflow-wrap:anywhere}
 .sent p{margin-inline:auto;overflow-wrap:anywhere}
-@media(max-width:600px){.sent-box{padding:36px 20px}}
+@media(max-width:600px){.sent-box{padding:36px 18px}.sent-failed p{font-size:14.5px}}
 .sent .lead{font-size:18px;font-weight:600;color:var(--gold2)}
 .sent img{height:72px;width:auto;margin:0 auto 24px}
 .sent .btn{margin-top:12px}
