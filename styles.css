@@ -107,6 +107,8 @@ section.alt{background:var(--bg2);border-block:1px solid var(--line)}
 .cost dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cost dd{margin:0;white-space:nowrap}
 .cost .total{font:600 20px Lora,serif;color:var(--gold2)}
+.cost .tagline{grid-column:1/-1;max-width:none;margin:0;padding-top:24px;border-top:1px solid var(--line);text-align:center;text-wrap:balance;font-size:17px;color:var(--ink)}
+.cost .tagline b{display:block;margin-bottom:8px;font:600 26px/1.25 Lora,serif;color:var(--gold2)}
 @media(max-width:700px){.cost{grid-template-columns:minmax(0,1fr);padding:20px}}
 
 .extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
